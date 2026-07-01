@@ -1,0 +1,59 @@
+syntax = "proto3";
+package orders;
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder (GetOrderRequest) returns (GetOrderResponse);
+  rpc ListOrders (ListOrdersRequest) returns (ListOrdersResponse);
+}
+
+message CreateOrderRequest {
+  string userId = 1; 
+  string itemId = 2;
+  int32 quantity = 3;
+}
+
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  ORDER_CREATED = 1;
+  PAYMENT_PENDING = 2;
+  PAYMENT_AUTHORIZED = 3;
+  PAYMENT_DECLINED = 4;
+  INVENTORY_PENDING = 5;
+  INVENTORY_RESERVED = 6;
+  INVENTORY_REJECTED = 7;
+  ORDER_COMPLETED = 8;
+  ORDER_FAILED = 9;
+}
+
+message StatusChange {
+  OrderStatus status = 1;
+  string note = 2;
+  string changedAt = 3;
+}
+
+message CreateOrderResponse {
+  string orderId = 1;
+  OrderStatus status = 2;
+} 
+
+message GetOrderRequest {
+  string orderId = 1;
+}
+
+message GetOrderResponse {
+  string orderId = 1;
+  string userId = 2;
+  string itemId = 3;
+  int32 quantity = 4;
+  OrderStatus status = 5;
+  repeated StatusChange history = 6;
+  string createdAt = 7;
+  string updatedAt = 8;
+}
+
+message ListOrdersRequest {}
+
+message ListOrdersResponse {
+  repeated GetOrderResponse orders = 1;
+}
