@@ -1,6 +1,6 @@
 # Event-Driven Order Saga
 
-A resume-ready microservices project that demonstrates a distributed order workflow with **gRPC**, **Kafka**, and **Node.js**.
+A microservices project that demonstrates a distributed order workflow with **gRPC**, **Kafka**, and **Node.js**.
 
 The system accepts orders over gRPC, publishes domain events to Kafka, authorizes payment, reserves inventory, and projects a readable order timeline back into the order service.
 
